@@ -6,7 +6,8 @@ import { FindOperator } from "../FindOperator"
  * @param value
  */
 export function JsonContains<
-    T extends Record<string | number | symbol, unknown>,
+    T extends Record<string | number | symbol, unknown> | unknown[],
 >(value: T | FindOperator<T>): FindOperator<any> {
-    return new FindOperator("jsonContains", value as any)
+    const serializedValue = Array.isArray(value) ? JSON.stringify(value) : value
+    return new FindOperator("jsonContains", serializedValue as any)
 }
